@@ -1,0 +1,56 @@
+package com.devpro.android58.adr58_ledieuhoa_day02;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class ProfileActivity extends AppCompatActivity {
+
+    Button backBtn;
+    Button infoBtn;
+    Button actionBtn;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_profile);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        backBtn = findViewById(R.id.back_btn);
+        infoBtn = findViewById(R.id.info_btn);
+        actionBtn = findViewById(R.id.action_btn);
+
+        backBtn.setOnClickListener((v) -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            startActivity(intent);
+        });
+
+        getSupportFragmentManager().beginTransaction()
+                .add(R.id.fragment_container, InfoFragment.class, null)
+                .commit();
+
+        infoBtn.setOnClickListener((v) -> {
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_container, InfoFragment.class, null)
+                    .commit();
+        });
+
+        actionBtn.setOnClickListener((v) -> {
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_container, ActionFragment.class, null)
+                    .commit();
+        });
+
+    }
+}
